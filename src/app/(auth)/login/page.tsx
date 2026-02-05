@@ -13,6 +13,8 @@ import {
 import { Button } from '../../components/common/Button';
 import { TextField } from '../../components/common/TextField';
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+
 type LoginMethod = 'email' | 'dni';
 
 export default function LoginPage() {
@@ -28,7 +30,7 @@ export default function LoginPage() {
     setIsLoading(true);
 
     try {
-      const response = await fetch('http://localhost:3000/auth/admins/login', {
+      const response = await fetch(`${API_URL}/auth/admins/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
